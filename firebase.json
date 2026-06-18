@@ -1,0 +1,51 @@
+{
+  "hosting": {
+    "public": "out",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "headers": [
+      {
+        "source": "**/_next/static/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000, immutable"
+          }
+        ]
+      },
+      {
+        "source": "**/*.@(html|txt)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "**/__next.*",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ]
+      }
+    ],
+    "rewrites": [
+      {
+        "regex": "^/(?P<parent>.*)/__next\\.!(?P<group>[^/]+)\\.(?P<file>[^/]+)\\.txt$",
+        "destination": "/:parent/__next.!:group/:file.txt"
+      },
+      {
+        "regex": "^/(?P<parent>.*)/__next\\.!(?P<group>[^/]+)\\.(?P<file>[^/]+)\\.__PAGE__\\.txt$",
+        "destination": "/:parent/__next.!:group/:file/__PAGE__.txt"
+      }
+    ]
+  }
+}
